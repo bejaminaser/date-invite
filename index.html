@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Date Invite 💖</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      color: #333;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      color: #ff4d6d;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      background: #ff4d6d;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    select, input {
+      padding: 10px;
+      margin: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      width: 80%;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Hey chíp thúi 💖</h1>
+  <p>bejamin wants to invite you on a date 🥺</p>
+
+  <button onclick="start()">Accept 💘</button>
+
+  <div id="form" class="hidden">
+    <h3>Choose your plan 😏</h3>
+
+    <p>🍔 Pick food:</p>
+    <select id="food">
+      <option>Pizza 🍕</option>
+      <option>Burger 🍔</option>
+      <option>Sushi 🍣</option>
+      <option>Hotpot 🍲</option>
+    </select>
+
+    <p>☕ Pick place:</p>
+    <select id="place">
+      <option>Cafe ☕</option>
+      <option>Cinema 🎬</option>
+    </select>
+
+    <p>📅 Pick date:</p>
+    <input type="date" id="date">
+
+    <p>⏰ Pick time:</p>
+    <input type="time" id="time">
+
+    <br>
+    <button onclick="confirmDate()">Confirm 💖</button>
+  </div>
+
+  <div id="result" class="hidden">
+    <h2>Yayyy 🎉</h2>
+    <p id="output"></p>
+  </div>
+</div>
+
+<!-- Background music -->
+<audio id="music" autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+function start() {
+  document.getElementById("form").classList.remove("hidden");
+  document.getElementById("music").play();
+}
+
+function confirmDate() {
+  let food = document.getElementById("food").value;
+  let place = document.getElementById("place").value;
+  let date = document.getElementById("date").value;
+  let time = document.getElementById("time").value;
+
+  document.getElementById("form").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+
+  document.getElementById("output").innerHTML =
+    `bejamin and chíp thúi will go to ${place} and eat ${food} on ${date} at ${time} 💖`;
+}
+</script>
+
+</body>
+</html>
+
+
+  
